@@ -1,0 +1,23 @@
+package z:sealed-tender@0.1.0;
+
+// Pure-computation contract: the evaluation runs entirely on the input the
+// host hands in (the round's decrypted sealed bids), so the contract imports
+// no host capabilities at all — no kv-store, no http, nothing that could move
+// a bid amount anywhere. Only the EvaluationResult leaves the enclave.
+world sealed-tender {
+  export contracts;
+}
+
+interface contracts {
+  // Uniform 3-field envelope used by every node-callable contract.
+  //   input        — JSON arguments for this function, as bytes
+  //   user-profile — None for tenant contracts (profile is resolved host-side)
+  //   context      — node-minted DynamicContext (trusted), as bytes
+  record generic-input {
+    input:        option<list<u8>>,
+    user-profile: option<list<u8>>,
+    context:      option<list<u8>>,
+  }
+
+  evaluate: func(req: generic-input) -> result<list<u8>, string>;
+}

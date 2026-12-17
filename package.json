@@ -1,0 +1,1 @@
+{"description":"Confidential bid evaluation on Terminal 3 — an agent that runs sealed-bid rounds without ever seeing the bids.","engines":{"node":">=22"},"license":"MIT","name":"sealedtender","optionalDependencies":{"@terminal3/t3n-sdk":"latest"},"scripts":{"cli":"node src/cli.ts","demo":"node src/cli.ts demo","serve":"node src/server.ts"},"type":"module","version":"0.1.0"}
